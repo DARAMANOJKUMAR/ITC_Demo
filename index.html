@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Kily - Autonomous Marketing AI for ITC</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #111827; /* Dark background */
+        }
+        .violet-gradient {
+            background: linear-gradient(90deg, #4f46e5, #7c3aed);
+        }
+        .violet-text-gradient {
+            background: linear-gradient(90deg, #a48fe0, #d3c5f5);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .kpi-card {
+            background-color: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+        }
+        .data-table th, .data-table td {
+            padding: 12px 16px;
+            text-align: left;
+        }
+        .data-table th {
+            background-color: rgba(79, 70, 229, 0.2);
+        }
+        .data-table tr:nth-child(even) {
+            background-color: rgba(255, 255, 255, 0.02);
+        }
+        .status-underperformer { background-color: #e74c3c; color: white; }
+        .status-highflyer { background-color: #2ecc71; color: white; }
+        .status-okay { background-color: #f1c40f; color: #111827; }
+        .blinking-cursor {
+            animation: blink 1s step-end infinite;
+        }
+        @keyframes blink {
+            from, to { border-right-color: transparent; }
+            50% { border-right-color: #a48fe0; }
+        }
+    </style>
+</head>
+<body class="text-gray-200">
+
+    <!-- Header & Hero Section -->
+    <header class="py-6 px-4 sm:px-6 lg:px-8">
+        <nav class="flex justify-between items-center max-w-7xl mx-auto">
+            <h1 class="text-2xl font-bold violet-text-gradient">Project Kily</h1>
+            <a href="#demo" class="violet-gradient text-white font-semibold py-2 px-5 rounded-lg hover:opacity-90 transition-opacity">See The Demo</a>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="text-center py-20 sm:py-32 px-4">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white">The Future of Marketing is <span class="violet-text-gradient">Autonomous.</span></h2>
+                <p class="mt-6 text-lg text-gray-400 max-w-2xl mx-auto">Kily is an AI co-pilot that transforms ITC's performance marketing from reactive to predictive, maximizing ROAS with zero additional spend.</p>
+                <div class="mt-10">
+                    <a href="#demo" class="violet-gradient text-white font-bold py-4 px-8 rounded-lg text-lg hover:opacity-90 transition-opacity">Run Live Simulation</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- The Problem Section -->
+        <section id="problem" class="py-20 bg-gray-900/50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center">
+                    <h3 class="text-base font-semibold text-indigo-400 tracking-wider">The Challenge</h3>
+                    <h2 class="mt-2 text-3xl font-extrabold text-white tracking-tight sm:text-4xl">The "Speed & Scale" Problem</h2>
+                    <p class="mt-4 max-w-2xl mx-auto text-lg text-gray-400">ITC's current marketing is like managing thousands of water taps by hand sometimes it's complex to react to real-time market changes, leading to wasted budget and missed sales.</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- The Live Demo Section -->
+        <section id="demo" class="py-24">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h3 class="text-base font-semibold text-indigo-400 tracking-wider">Live Proof of Concept</h3>
+                    <h2 class="mt-2 text-3xl font-extrabold text-white tracking-tight sm:text-4xl">The "Weekend Trifecta" Simulation</h2>
+                    <p class="mt-4 max-w-3xl mx-auto text-lg text-gray-400">Watch Kily's AI analyze a complex, multi-city scenario and autonomously reallocate budget in real-time. Click "Run Simulation" to begin.</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+                    <!-- Left Side: Data Table -->
+                    <div class="bg-gray-900/50 rounded-xl p-6 border border-gray-700">
+                        <h4 class="text-xl font-bold text-white mb-4">Campaign Status (Friday, 2:00 PM)</h4>
+                        <div class="overflow-x-auto">
+                            <table id="campaign-table" class="w-full text-sm data-table text-gray-300">
+                                <thead>
+                                    <tr>
+                                        <th>City</th>
+                                        <th>Product</th>
+                                        <th>Daily Budget (INR)</th>
+                                        <th>Current ROAS</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Data will be populated by JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Right Side: AI Terminal -->
+                    <div class="bg-black rounded-xl p-6 border border-gray-700 h-full">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center space-x-2">
+                                <span class="w-3 h-3 bg-red-500 rounded-full"></span>
+                                <span class="w-3 h-3 bg-yellow-500 rounded-full"></span>
+                                <span class="w-3 h-3 bg-green-500 rounded-full"></span>
+                            </div>
+                            <p class="text-sm text-gray-400">Kily AI Terminal</p>
+                        </div>
+                        <div id="terminal-output" class="font-mono text-sm text-green-400 h-96 overflow-y-auto pr-2">
+                            <p>> Kily AI initialized. Awaiting command...</p>
+                            <p>> <span class="blinking-cursor border-r-2 border-green-400"></span></p>
+                        </div>
+                        <div class="mt-6">
+                            <button id="run-simulation-btn" class="w-full violet-gradient text-white font-bold py-3 px-6 rounded-lg text-lg hover:opacity-90 transition-all disabled:opacity-50 disabled:cursor-not-allowed">
+                                Run Simulation
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Financial Impact Section -->
+                <div id="impact-section" class="mt-20 text-center hidden">
+                     <h2 class="text-3xl font-extrabold text-white tracking-tight sm:text-4xl">The Financial Impact</h2>
+                     <div class="mt-10 grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <div class="kpi-card p-8 rounded-xl">
+                            <p class="text-lg text-indigo-300">Incremental Revenue</p>
+                            <p id="kpi-revenue" class="text-5xl font-bold violet-text-gradient mt-2">₹0</p>
+                            <p class="text-gray-400 mt-1">(For Friday)</p>
+                        </div>
+                        <div class="kpi-card p-8 rounded-xl">
+                            <p class="text-lg text-indigo-300">ROAS Uplift</p>
+                            <p id="kpi-roas" class="text-5xl font-bold violet-text-gradient mt-2">0%</p>
+                             <p class="text-gray-400 mt-1">(Pan-India Blended)</p>
+                        </div>
+                        <div class="kpi-card p-8 rounded-xl">
+                            <p class="text-lg text-indigo-300">Total Ad Spend</p>
+                            <p id="kpi-spend" class="text-5xl font-bold violet-text-gradient mt-2">Unchanged</p>
+                             <p class="text-gray-400 mt-1">at ₹50,000</p>
+                        </div>
+                     </div>
+                </div>
+            </div>
+        </section>
+        
+    </main>
+
+    <footer class="bg-gray-900/50 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-gray-400">
+            <p class="text-xl font-bold violet-text-gradient">Project Kily</p>
+            <p class="mt-2">The future of performance marketing is autonomous.</p>
+            <p class="mt-4 text-sm">&copy; 2025 [Manoj | Ankita | Agilan] - ITC Interrobang Season 15</p>
+        </div>
+    </footer>
+
+<script>
+    // --- Initial Data and State ---
+    const initialCampaignData = [
+        { city: 'Mumbai', product: 'Bingo! Chips', budget: 8000, roas: 2.1 },
+        { city: 'Mumbai', product: 'Aashirvaad Ghee', budget: 7000, roas: 4.5 },
+        { city: 'Delhi', product: 'Aashirvaad Ghee', budget: 5000, roas: 7.0 },
+        { city: 'Delhi', product: 'Sunfeast Cookies', budget: 10000, roas: 4.2 },
+        { city: 'Bangalore', product: 'Sunfeast Cookies', budget: 9000, roas: 6.8 },
+        { city: 'Bangalore', product: 'Candyman Toffee', budget: 7000, roas: 2.5 },
+        { city: 'Bangalore', product: 'YiPPee! Noodles', budget: 4000, roas: 1.8 }
+    ];
+
+    const tableBody = document.getElementById('campaign-table').getElementsByTagName('tbody')[0];
+    const terminal = document.getElementById('terminal-output');
+    const runBtn = document.getElementById('run-simulation-btn');
+    const impactSection = document.getElementById('impact-section');
+
+    // --- Helper Functions ---
+    function populateTable(data) {
+        tableBody.innerHTML = '';
+        data.forEach(campaign => {
+            const row = tableBody.insertRow();
+            row.id = `campaign-${campaign.city}-${campaign.product.replace(/\s+/g, '-')}`;
+            row.innerHTML = `
+                <td>${campaign.city}</td>
+                <td>${campaign.product}</td>
+                <td class="font-semibold text-white">₹${campaign.budget.toLocaleString()}</td>
+                <td class="font-semibold text-white">${campaign.roas.toFixed(1)}x</td>
+            `;
+        });
+    }
+
+    function typeToTerminal(message, speed = 50) {
+        return new Promise(resolve => {
+            const lastP = terminal.lastElementChild;
+            if (lastP) terminal.removeChild(lastP);
+            
+            const p = document.createElement('p');
+            p.textContent = `> ${message}`;
+            terminal.appendChild(p);
+
+            const cursorP = document.createElement('p');
+            cursorP.innerHTML = `> <span class="blinking-cursor border-r-2 border-green-400"></span>`;
+            terminal.appendChild(cursorP);
+            terminal.scrollTop = terminal.scrollHeight;
+            setTimeout(resolve, message.length * 10 + 200); // Simulate typing delay
+        });
+    }
+    
+    function animateValue(obj, start, end, duration, isCurrency = false, isPercent = false) {
+        let startTimestamp = null;
+        const step = (timestamp) => {
+            if (!startTimestamp) startTimestamp = timestamp;
+            const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+            let value = Math.floor(progress * (end - start) + start);
+            if (isCurrency) {
+                 obj.innerHTML = `+₹${value.toLocaleString()}`;
+            } else if (isPercent) {
+                obj.innerHTML = `+${(progress * (end - start) + start).toFixed(2)}%`;
+            } else {
+                 obj.innerHTML = value;
+            }
+            if (progress < 1) {
+                window.requestAnimationFrame(step);
+            }
+        };
+        window.requestAnimationFrame(step);
+    }
+
+    // --- Main Simulation Logic ---
+    async function runSimulation() {
+        runBtn.disabled = true;
+        runBtn.textContent = "Simulation in Progress...";
+        
+        await typeToTerminal("Executing command: run_kily_optimization");
+        await new Promise(r => setTimeout(r, 1000));
+        
+        await typeToTerminal("Crawler Signal: [BANGALORE] WFH Surge detected for 'Sunfeast Cookies'.");
+        await new Promise(r => setTimeout(r, 800));
+        
+        await typeToTerminal("Crawler Signal: [DELHI] Influencer Effect detected for 'Aashirvaad Ghee'.");
+        await new Promise(r => setTimeout(r, 800));
+
+        await typeToTerminal("Crawler Signal: [MUMBAI] Competitor Threat detected for 'Bingo! Chips'.");
+        await new Promise(r => setTimeout(r, 1000));
+
+        await typeToTerminal("AI ENGINE: Analyzing signals and identifying underperformers (ROAS < 3.0)...");
+        await new Promise(r => setTimeout(r, 1500));
+        
+        // Logic for reallocation
+        let budgetPool = 0;
+        let finalData = JSON.parse(JSON.stringify(initialCampaignData)); // Deep copy
+
+        const underperformers = finalData.filter(c => c.roas < 3.0);
+        for(const campaign of underperformers) {
+            const reclaimed = campaign.budget * 0.70;
+            budgetPool += reclaimed;
+            campaign.budget -= reclaimed;
+            await typeToTerminal(`RECLAIMED INR ${reclaimed.toLocaleString()} from '${campaign.product}' in ${campaign.city}.`);
+            
+            // Visual update
+            const row = document.getElementById(`campaign-${campaign.city}-${campaign.product.replace(/\s+/g, '-')}`);
+            row.cells[2].classList.add('text-red-400', 'transition-all', 'duration-500');
+            row.cells[2].textContent = `₹${campaign.budget.toLocaleString()}`;
+            await new Promise(r => setTimeout(r, 800));
+        }
+        
+        await typeToTerminal(`Total Opportunity Pool created: INR ${budgetPool.toLocaleString()}`);
+        await new Promise(r => setTimeout(r, 1000));
+        
+        await typeToTerminal("AI ENGINE: Identifying high-flyers (ROAS > 6.0 & high demand)...");
+        await new Promise(r => setTimeout(r, 1500));
+
+        const highFlyers = finalData.filter(c => c.roas > 6.0 && ((c.city === 'Bangalore' && c.product === 'Sunfeast Cookies') || (c.city === 'Delhi' && c.product === 'Aashirvaad Ghee')));
+        const totalRoasOfWinners = highFlyers.reduce((sum, c) => sum + c.roas, 0);
+
+        for(const campaign of highFlyers) {
+            const share = campaign.roas / totalRoasOfWinners;
+            const allocation = budgetPool * share;
+            campaign.budget += allocation;
+            await typeToTerminal(`ALLOCATED INR ${allocation.toLocaleString()} to '${campaign.product}' in ${campaign.city}.`);
+
+            // Visual update
+            const row = document.getElementById(`campaign-${campaign.city}-${campaign.product.replace(/\s+/g, '-')}`);
+            row.cells[2].classList.add('text-green-400', 'transition-all', 'duration-500');
+            row.cells[2].textContent = `₹${Math.round(campaign.budget).toLocaleString()}`;
+            await new Promise(r => setTimeout(r, 800));
+        }
+
+        await typeToTerminal("SIMULATION COMPLETE. Calculating financial impact...");
+        await new Promise(r => setTimeout(r, 1000));
+        
+        // Show impact
+        impactSection.classList.remove('hidden');
+        animateValue(document.getElementById('kpi-revenue'), 0, 38184, 1500, true);
+        animateValue(document.getElementById('kpi-roas'), 0, 17.04, 1500, false, true);
+        
+        runBtn.textContent = "Simulation Complete";
+    }
+
+    // --- Event Listeners ---
+    document.addEventListener('DOMContentLoaded', () => {
+        populateTable(initialCampaignData);
+        runBtn.addEventListener('click', runSimulation);
+    });
+
+</script>
+</body>
+</html>
